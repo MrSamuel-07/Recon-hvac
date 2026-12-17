@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Recon Air Systems / Recon Air & Electrical — air conditioning, heating and electrical diagnostics in Queen Creek, Arizona. Call or text 480-444-6535.">
+<link rel="icon" href="data:,">
+<title>Recon Air Systems — Queen Creek, AZ | Air &amp; Electrical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1117; --bg2:#101823; --panel:#141e29; --panel2:#1a2634;
+  --ink:#f3f6f8; --ink80:rgba(243,246,248,.8); --ink60:rgba(243,246,248,.6);
+  --line:rgba(243,246,248,.14); --line2:rgba(243,246,248,.24);
+  --orange:#ff6a1a; --orange-hi:#ff8a3d; --orange-ink:#1a0e04;
+  --ok:#3fd598; --err:#ff7a6b;
+  --paper:#eef2f4; --paper2:#e2eaee; --dark:#101820; --dark70:rgba(16,24,32,.72); --dark-line:rgba(16,24,32,.14);
+  --r:10px; --max:1180px;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px)}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange-hi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,5vw,46px);font-weight:850}
+.lede{color:var(--ink80);font-size:18px;max-width:62ch}
+section{padding:76px 0}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head .lede{margin-top:14px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-hi);margin-bottom:16px}
+.tag::before{content:"+";font-size:16px;line-height:1;color:var(--orange)}
+
+/* concept bar */
+.concept{background:#f5c518;color:#191204;font-size:13.5px;font-weight:600}
+.concept .wrap{display:flex;align-items:center;gap:12px;padding-top:9px;padding-bottom:9px}
+.concept p{margin:0;flex:1}
+.concept button{background:none;border:1.5px solid rgba(25,18,4,.5);border-radius:6px;min-width:36px;min-height:36px;font-weight:800;color:inherit}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(12,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-height:48px;color:var(--ink)}
+.logo-mark{width:42px;height:42px;flex:none;border:2px solid var(--orange);border-radius:8px;display:grid;place-items:center;color:var(--orange);position:relative}
+.logo-mark svg{width:24px;height:24px}
+.logo b{display:block;font-size:19px;font-weight:900;letter-spacing:.04em;line-height:1}
+.logo span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink60);margin-top:4px;text-transform:uppercase}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;color:var(--ink80);font-weight:600;font-size:15px;padding:12px 12px;border-radius:8px}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.head-call{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;border-radius:8px;border:2px solid transparent;padding:13px 22px;min-height:52px;font-size:16px;transition:background .15s,border-color .15s,color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-orange{background:var(--orange);color:var(--orange-ink)}
+.btn-orange:hover{background:var(--orange-hi)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--ink60)}
+.btn-sm{padding:10px 18px;min-height:48px;font-size:15px}
+.copy-btn{background:none;border:1px solid var(--line2);color:var(--ink80);border-radius:8px;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0}
+.copy-btn svg{width:18px;height:18px}
+.copy-btn:hover{color:var(--ink);border-color:var(--ink60)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 72px;background:
+  linear-gradient(rgba(243,246,248,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(243,246,248,.045) 1px,transparent 1px),
+  radial-gradient(720px 420px at 85% -10%,rgba(255,106,26,.16),transparent 65%),
+  var(--bg2);
+  background-size:44px 44px,44px 44px,auto,auto}
+.hero-word{position:absolute;top:6px;right:0;font-weight:900;font-size:clamp(110px,19vw,240px);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(243,246,248,.09);pointer-events:none;line-height:1;user-select:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,72px);font-weight:900}
+.hero h1 .hl{color:var(--orange)}
+.hero .lede{margin:20px 0 0;font-size:19px}
+.trust-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:rgba(20,30,41,.72)}
+.stars{color:#f5c518;letter-spacing:2px;font-size:17px}
+.trust-line b{font-size:17px}
+.trust-line .sep{width:1px;height:26px;background:var(--line2)}
+.trust-line .addr{color:var(--ink80);font-size:15px;display:flex;gap:8px;align-items:center}
+.trust-line .addr svg{width:17px;height:17px;color:var(--orange);flex:none}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.hero-note{font-family:var(--mono);font-size:12.5px;color:var(--ink60);letter-spacing:.06em;margin-top:16px;text-transform:uppercase}
+
+/* diagnostic console */
+.console{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:14px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.console::before,.console::after{content:"";position:absolute;width:22px;height:22px;border:2.5px solid var(--orange)}
+.console::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.console::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.console-top{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink60)}
+.console-top .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.console-top .status{margin-left:auto;color:var(--ok);font-weight:600}
+.console h2{font-size:26px;margin:14px 0 6px}
+.console .sub{color:var(--ink80);font-size:15.5px;margin:0 0 18px}
+.symptoms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sym{background:rgba(255,255,255,.04);border:1.5px solid var(--line);color:var(--ink);border-radius:8px;padding:13px 14px;min-height:52px;text-align:left;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
+.sym svg{width:20px;height:20px;color:var(--orange-hi);flex:none}
+.sym:hover{border-color:var(--ink60)}
+.sym[aria-pressed="true"]{border-color:var(--orange);background:rgba(255,106,26,.13)}
+.scanbar{height:6px;background:rgba(255,255,255,.09);border-radius:3px;margin:20px 0 0;overflow:hidden}
+.scanbar i{display:block;height:100%;width:0;background:var(--orange);border-radius:3px;transition:width .5s ease}
+.readout{margin-top:16px;border:1px dashed var(--line2);border-radius:8px;padding:16px 18px;min-height:148px;background:rgba(0,0,0,.22)}
+.readout .r-title{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-hi);margin:0 0 10px}
+.readout ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.readout li{color:var(--ink80);font-size:15.5px;padding-left:24px;position:relative;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.readout li::before{content:"›";position:absolute;left:4px;color:var(--orange);font-weight:900}
+.readout li.on{opacity:1;transform:none}
+.readout .r-note{margin:12px 0 0;font-size:14.5px;color:var(--ink60)}
+.console .btn{width:100%;margin-top:16px}
+
+/* trust strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .cell{padding:26px 22px;border-left:1px solid var(--line)}
+.strip .cell:first-child{border-left:0;padding-left:0}
+.strip .big{font-size:30px;font-weight:900;line-height:1}
+.strip .big em{font-style:normal;color:var(--orange)}
+.strip .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink60);margin-top:8px}
+
+/* problem */
+.prob-list{border-top:1px solid var(--line)}
+.prob{display:grid;grid-template-columns:1fr 1.2fr auto;gap:24px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line)}
+.prob h3{font-size:20px;font-weight:800}
+.prob p{margin:0;color:var(--ink80)}
+.prob .go{background:none;border:1.5px solid var(--line2);color:var(--ink);border-radius:8px;min-height:48px;padding:10px 16px;font-weight:700;white-space:nowrap}
+.prob .go:hover{border-color:var(--orange);color:var(--orange-hi)}
+
+/* services (light) */
+.services{background:var(--paper);color:var(--dark)}
+.services .lede{color:var(--dark70)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:#fff;border:1px solid var(--dark-line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
+.svc .ic{color:var(--orange);margin-bottom:18px}
+.svc .ic svg{width:34px;height:34px}
+.svc h3{font-size:21px;font-weight:850;margin-bottom:10px}
+.svc p{color:var(--dark70);margin:0 0 20px;flex:1}
+.svc button{align-self:flex-start;background:none;border:none;padding:12px 2px;min-height:48px;font-weight:850;color:var(--dark);display:inline-flex;gap:8px;align-items:center}
+.svc button span{color:var(--orange);font-weight:900}
+.svc button:hover{color:#c24e08}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--panel);position:relative}
+.step .n{font-family:var(--mono);color:var(--orange);font-size:14px;letter-spacing:.18em}
+.step h3{font-size:22px;font-weight:850;margin:14px 0 10px}
+.step p{color:var(--ink80);margin:0}
+
+/* proof */
+.proof{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.proof-score{text-align:left}
+.proof-score .num{font-size:clamp(84px,13vw,140px);font-weight:900;line-height:.95}
+.proof-score .num em{font-style:normal;color:var(--orange)}
+.proof-score .stars{font-size:26px}
+.proof-score .cap{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink60);margin-top:10px}
+.proof h2{margin-bottom:14px}
+.proof p{color:var(--ink80);max-width:56ch;margin:0 0 14px}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
+.area-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chip{font-family:var(--mono);font-size:13px;letter-spacing:.08em;border:1.5px solid var(--line2);border-radius:8px;padding:11px 16px;color:var(--ink80)}
+.chip b{color:var(--ink)}
+.contact-rows{display:grid;gap:0;border-top:1px solid var(--line);margin-top:8px}
+.crow{display:flex;align-items:center;gap:14px;padding:18px 2px;border-bottom:1px solid var(--line)}
+.crow svg{width:22px;height:22px;color:var(--orange);flex:none}
+.crow .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink60)}
+.crow .v{font-weight:800;font-size:18px}
+.crow a.v{text-decoration:none}
+.crow .sp{margin-left:auto}
+form.book{background:var(--paper);color:var(--dark);border-radius:14px;padding:30px;position:relative}
+form.book::before{content:"";position:absolute;top:-2px;left:-2px;width:22px;height:22px;border:2.5px solid var(--orange);border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+form.book h3{font-size:26px;font-weight:900;margin-bottom:6px}
+form.book .fsub{color:var(--dark70);margin:0 0 22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid rgba(16,24,32,.28);border-radius:8px;background:#fff;color:var(--dark);min-height:54px}
+.field textarea{min-height:96px;resize:vertical}
+.field input[aria-invalid="true"]{border-color:#c62f1d}
+.err{display:none;color:#b3261a;font-size:14px;font-weight:700;margin-top:7px}
+.err.show{display:block}
+.svc-chips{display:flex;flex-wrap:wrap;gap:9px}
+.svc-chip{background:#fff;border:1.5px solid rgba(16,24,32,.28);color:var(--dark);border-radius:8px;padding:12px 16px;min-height:48px;font-weight:750;font-size:15px}
+.svc-chip[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+form.book .btn{width:100%}
+.consent{font-size:13px;color:var(--dark70);margin:14px 0 0}
+.prepared{display:none;margin-top:20px;border:1.5px dashed rgba(16,24,32,.4);border-radius:10px;padding:18px;background:#fff}
+.prepared.show{display:block}
+.prepared h4{margin:0 0 8px;font-size:17px}
+.prepared p{margin:0 0 12px;color:var(--dark70);font-size:15px}
+.prepared textarea{width:100%;font-family:var(--mono);font-size:13.5px;padding:12px;border:1px solid var(--dark-line);border-radius:8px;min-height:110px;background:var(--paper);color:var(--dark)}
+.prepared .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:#24313f}
+.btn-outline-dark{background:none;border-color:rgba(16,24,32,.4);color:var(--dark)}
+
+/* faq */
+.faq-list{border-top:1px solid var(--line);max-width:840px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-weight:800;font-size:18px;padding:22px 44px 22px 2px;position:relative;min-height:56px;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;font-size:26px;font-weight:600;color:var(--orange);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink80);margin:0;padding:0 44px 24px 2px;max-width:68ch}
+
+/* final cta */
+.final{background:var(--orange);color:var(--orange-ink);padding:70px 0}
+.final .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.final h2{flex:1;min-width:280px}
+.final p{margin:12px 0 0;font-weight:600;color:rgba(26,14,4,.78);max-width:52ch}
+.btn-ink{background:var(--orange-ink);color:#fff}
+.btn-ink:hover{background:#33200e}
+.btn-ink-ghost{background:none;border-color:rgba(26,14,4,.55);color:var(--orange-ink)}
+
+/* footer */
+footer{padding:56px 0 40px;background:#090e14}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer h3{font-size:16px;letter-spacing:.06em;margin-bottom:16px}
+footer p,footer li{color:var(--ink60);font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer ul a,footer ul button{color:var(--ink80);text-decoration:none;background:none;border:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;text-align:left}
+footer ul a:hover,footer ul button:hover{color:var(--ink)}
+.foot-phone{display:flex;align-items:center;gap:10px;margin-top:14px}
+.foot-phone a{font-size:22px;font-weight:900;text-decoration:none}
+.legal{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--ink60);font-size:13.5px}
+.legal .ph{color:#f5c518;font-weight:700}
+
+/* mobile dock */
+.dock{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);z-index:70;display:none;background:rgba(16,24,34,.96);border:1px solid var(--line2);border-radius:16px;padding:8px;gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .3s ease}
+.dock.show{transform:translate(-50%,0)}
+.dock a{width:56px;height:52px;border-radius:11px;display:grid;place-items:center;color:var(--ink);text-decoration:none}
+.dock a svg{width:24px;height:24px}
+.dock a.primary{background:var(--orange);color:var(--orange-ink)}
+.dock a:active{background:rgba(255,255,255,.12)}
+.dock a.primary:active{background:var(--orange-hi)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(4,7,11,.72)}
+.modal.open{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--line2);border-radius:16px 16px 0 0;max-width:680px;width:100%;max-height:86vh;overflow:auto;padding:30px 28px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.modal-box h3{font-size:26px;font-weight:900;margin-bottom:14px}
+.modal-box p{color:var(--ink80);font-size:15.5px}
+.modal-close{margin-top:18px}
+
+.reveal{opacity:1;transform:none}
+
+@media (max-width:960px){
+  nav{display:none}
+  .hero-grid,.book-grid{grid-template-columns:1fr;gap:40px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip .cell{padding:20px 16px}
+  .strip .cell:nth-child(odd){border-left:0;padding-left:0}
+  .proof-grid{grid-template-columns:1fr;gap:28px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:56px 0}
+  .head-call .btn{display:none}
+  .hero{padding:40px 0 54px}
+  .hero-ctas .btn{flex:1;padding:13px 10px;font-size:15px;white-space:nowrap}
+  .symptoms{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .prob{grid-template-columns:1fr;gap:10px}
+  .prob .go{justify-self:start}
+  .trust-line .sep{display:none}
+  form.book{padding:24px 20px}
+  .foot{grid-template-columns:1fr}
+  .dock{display:flex}
+  .final .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html.js .reveal{opacity:1;transform:none}
+  .readout li{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="concept" id="conceptBar">
+  <div class="wrap">
+    <p>Concept preview for Recon Air Systems. Real photos and Arizona license number to be added before launch.</p>
+    <button type="button" id="conceptClose" aria-label="Dismiss concept preview note">✕</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="Recon Air Systems, Queen Creek Arizona">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span><b>RECON AIR</b><span>Systems · Queen Creek AZ</span></span>
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="head-call">
+      <a class="btn btn-orange btn-sm" href="tel:+14804446535">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        480-444-6535
+      </a>
+      <button class="copy-btn" type="button" data-copy="480-444-6535" aria-label="Copy phone number 480-444-6535">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-word" aria-hidden="true">RECON</div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Air + Electrical · Queen Creek, Arizona</span>
+        <h1>When the air stops, <span class="hl">we find out why.</span></h1>
+        <p class="lede">Recon Air Systems, also known as Recon Air &amp; Electrical, diagnoses cooling, heating, and electrical problems for homes in Queen Creek. No guessing. A precise check, a clear answer, then your call on the fix.</p>
+
+        <div class="trust-line">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span><b>5.0</b> from <b>33</b> Google reviews</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="addr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            26220 S 201st St, Queen Creek, AZ 85142
+          </span>
+        </div>
+
+        <div class="hero-ctas">
+          <a class="btn btn-orange" href="tel:+14804446535">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            Call 480-444-6535
+          </a>
+          <a class="btn btn-ghost" href="#book">Book a diagnosis</a>
+          <button class="copy-btn" type="button" data-copy="480-444-6535" aria-label="Copy phone number 480-444-6535">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <p class="hero-note">Call or text · @reconairsystems</p>
+      </div>
+
+      <!-- STAR: diagnostic console -->
+      <div class="console" aria-labelledby="consoleTitle">
+        <div class="console-top">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Recon diagnostic scan</span>
+          <span class="status" id="scanStatus">Ready</span>
+        </div>
+        <h2 id="consoleTitle">What is your system doing?</h2>
+        <p class="sub">Pick the symptom. See what a proper diagnosis checks first, then send it straight to us by text.</p>
+        <div class="symptoms" role="group" aria-label="Choose a symptom">
+          <button class="sym" type="button" data-sym="cooling" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>
+            AC not cooling
+          </button>
+          <button class="sym" type="button" data-sym="nostart" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+            System won't start
+          </button>
+          <button class="sym" type="button" data-sym="airflow" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M3 12h13a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+            Weak airflow
+          </button>
+          <button class="sym" type="button" data-sym="breaker" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+            Breaker keeps tripping
+          </button>
+          <button class="sym" type="button" data-sym="noise" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
+            Strange noise
+          </button>
+          <button class="sym" type="button" data-sym="thermostat" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12.5a4.5 4.5 0 0 1 7 0"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            Thermostat blank
+          </button>
+        </div>
+        <div class="scanbar" aria-hidden="true"><i id="scanFill"></i></div>
+        <div class="readout" aria-live="polite">
+          <p class="r-title" id="readoutTitle">Awaiting symptom</p>
+          <ul id="readoutList">
+            <li class="on">Select a symptom above to run the scan.</li>
+            <li class="on">We will show the checks that matter and pre-fill your booking.</li>
+          </ul>
+          <p class="r-note" id="readoutNote"></p>
+        </div>
+        <a class="btn btn-orange" href="#book" id="consoleCta">Book this diagnosis</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="strip">
+    <div class="wrap">
+      <div class="cell"><div class="big">5.0<em>/5</em></div><div class="lbl">Google rating</div></div>
+      <div class="cell"><div class="big">33</div><div class="lbl">Google reviews</div></div>
+      <div class="cell"><div class="big">Air <em>+</em> Elec.</div><div class="lbl">One call, both trades</div></div>
+      <div class="cell"><div class="big">85142</div><div class="lbl">Based in Queen Creek</div></div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">The problem</span>
+        <h2>Guessing gets expensive. Diagnosis comes first.</h2>
+        <p class="lede">A warm house in Queen Creek can mean a failed capacitor, a refrigerant problem, an airflow restriction, or an electrical fault. Each one has a different fix and a different price. Recon checks the system properly before recommending anything.</p>
+      </div>
+      <div class="prob-list reveal">
+        <div class="prob">
+          <h3>House will not cool down</h3>
+          <p>We check airflow, coils, refrigerant circuit, and the electrical components that start and run the compressor.</p>
+          <button class="go" type="button" data-service="AC repair & diagnostics" data-detail="House will not cool down.">Request check</button>
+        </div>
+        <div class="prob">
+          <h3>Breaker trips when the AC runs</h3>
+          <p>That points to an electrical fault, a failing motor, or a compressor drawing too much current. It needs testing, not repeated resets.</p>
+          <button class="go" type="button" data-service="Electrical diagnostics" data-detail="Breaker trips when the AC runs.">Request check</button>
+        </div>
+        <div class="prob">
+          <h3>Some rooms hot, others fine</h3>
+          <p>Uneven temperatures usually trace back to airflow, ductwork, or system sizing. We measure before we recommend.</p>
+          <button class="go" type="button" data-service="AC repair & diagnostics" data-detail="Some rooms are hot while others are fine.">Request check</button>
+        </div>
+        <div class="prob">
+          <h3>System is old and repairs keep coming</h3>
+          <p>We will tell you plainly where the system stands so you can weigh repair against replacement with real information.</p>
+          <button class="go" type="button" data-service="New system estimate" data-detail="Older system, repairs keep coming. Want an honest assessment.">Request check</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">Services</span>
+        <h2>Cooling, heating, and electrical under one roof.</h2>
+        <p class="lede">Air conditioning problems and electrical problems often overlap. With both trades in house, the fault gets found instead of passed back and forth.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg></span>
+          <h3>AC repair &amp; diagnostics</h3>
+          <p>Not cooling, short cycling, icing up, or dead entirely. Systematic testing of the refrigerant circuit, airflow, and controls to find the actual fault.</p>
+          <button type="button" data-service="AC repair & diagnostics">Request this service <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5-3.5 5-3.5 9a3.5 3.5 0 0 0 7 0c0-1.5-.8-2.6-1.6-3.8-.3 1-.9 1.7-1.9 2.1C12.6 7.6 12.9 5.3 12 3z"/><path d="M6.2 15.5A6.5 6.5 0 1 0 17.8 15.5"/></svg></span>
+          <h3>Heating repair &amp; service</h3>
+          <p>Heat pump and furnace problems diagnosed and repaired, from ignition and control faults to airflow and safety checks.</p>
+          <button type="button" data-service="Heating repair & service">Request this service <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <h3>Electrical diagnostics</h3>
+          <p>Tripping breakers, dead circuits, flickering lights, and faults that show up when the AC kicks on. Tested and traced to the source.</p>
+          <button type="button" data-service="Electrical diagnostics">Request this service <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></span>
+          <h3>Breaker &amp; circuit troubleshooting</h3>
+          <p>Panels, breakers, and circuits checked for overloads, loose connections, and failing components before they become bigger problems.</p>
+          <button type="button" data-service="Breaker & circuit troubleshooting">Request this service <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9.5 21v-6h5v6"/></svg></span>
+          <h3>New system estimates</h3>
+          <p>When replacement makes more sense than another repair, get options sized for your home and explained in plain language.</p>
+          <button type="button" data-service="New system estimate">Request this service <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="svc reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+          <h3>Maintenance &amp; tune-ups</h3>
+          <p>Seasonal checks of coils, electrical connections, capacitors, and airflow to catch small issues before a Queen Creek summer finds them.</p>
+          <button type="button" data-service="Maintenance & tune-up">Request this service <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">How it works</span>
+        <h2>Three steps, no runaround.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="n">STEP 01</div>
+          <h3>Tell us the symptom</h3>
+          <p>Call or text <a href="tel:+14804446535" style="font-weight:800">480-444-6535</a>, or use the form below. It prepares a text with your details ready to send.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">STEP 02</div>
+          <h3>We diagnose the fault</h3>
+          <p>Air, electrical, or both. The system gets tested properly so the recommendation is based on readings, not guesses.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">STEP 03</div>
+          <h3>You approve the next step</h3>
+          <p>You hear what was found and what the options are, then decide how to proceed. Your house, your call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="proof" id="reviews">
+    <div class="wrap proof-grid">
+      <div class="proof-score reveal">
+        <div class="num">5.0<em>.</em></div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <div class="cap">33 Google reviews</div>
+      </div>
+      <div class="reveal">
+        <span class="tag">Proof</span>
+        <h2>Rated 5.0 by Queen Creek homeowners.</h2>
+        <p>Recon Air Systems holds a 5.0-star rating across 33 Google reviews. That is the whole claim, because it is the one that can be checked.</p>
+        <p>Search "Recon Air Systems Queen Creek" on Google to read what customers said before you call.</p>
+        <a class="btn btn-ghost" href="tel:+14804446535">Call 480-444-6535</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book">
+    <div class="wrap book-grid">
+      <div class="reveal">
+        <span class="tag">Service area</span>
+        <h2>Based in Queen Creek. Serving Queen Creek.</h2>
+        <p class="lede" style="margin-top:14px">Recon Air &amp; Electrical is located at 26220 S 201st St in Queen Creek, Arizona. If you are in Queen Creek and the air or the power is acting up, start here.</p>
+        <div class="area-chips">
+          <span class="chip"><b>Queen Creek, AZ</b></span>
+          <span class="chip">85142</span>
+          <span class="chip">Air + Electrical</span>
+        </div>
+        <div class="contact-rows">
+          <div class="crow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <div><div class="k">Call or text</div><a class="v" href="tel:+14804446535">480-444-6535</a></div>
+            <span class="sp"></span>
+            <button class="copy-btn" type="button" data-copy="480-444-6535" aria-label="Copy phone number 480-444-6535">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="crow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><div class="k">Location</div><div class="v" style="font-size:16.5px">26220 S 201st St, Queen Creek, AZ 85142</div></div>
+          </div>
+          <div class="crow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <div><div class="k">Instagram</div><div class="v">@reconairsystems</div></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="book reveal" id="bookForm" novalidate>
+        <h3>Book a diagnosis</h3>
+        <p class="fsub">Fill this in and we will prepare a text to 480-444-6535 with everything included. You press send in your own text app.</p>
+
+        <div class="field">
+          <label id="svcLabel">What do you need?</label>
+          <div class="svc-chips" role="group" aria-labelledby="svcLabel" id="svcChips">
+            <button class="svc-chip" type="button" data-service="AC repair & diagnostics" aria-pressed="true">AC repair &amp; diagnostics</button>
+            <button class="svc-chip" type="button" data-service="Heating repair & service" aria-pressed="false">Heating repair</button>
+            <button class="svc-chip" type="button" data-service="Electrical diagnostics" aria-pressed="false">Electrical diagnostics</button>
+            <button class="svc-chip" type="button" data-service="Breaker & circuit troubleshooting" aria-pressed="false">Breaker &amp; circuit</button>
+            <button class="svc-chip" type="button" data-service="New system estimate" aria-pressed="false">New system estimate</button>
+            <button class="svc-chip" type="button" data-service="Maintenance & tune-up" aria-pressed="false">Maintenance &amp; tune-up</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fName">Your name</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Miller">
+          <p class="err" id="errName">Please enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="fPhone">Mobile number</label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 480-555-0123">
+          <p class="err" id="errPhone">Please enter a valid 10-digit phone number.</p>
+        </div>
+        <div class="field">
+          <label for="fZip">ZIP code <span style="font-weight:600;color:var(--dark70)">(Queen Creek)</span></label>
+          <input id="fZip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="85142">
+          <p class="err" id="errZip">Enter a 5-digit ZIP, or leave it blank and we will confirm by text.</p>
+        </div>
+        <div class="field">
+          <label for="fDetail">What is happening?</label>
+          <textarea id="fDetail" name="detail" placeholder="e.g. AC runs but the house stays at 84. Started yesterday afternoon."></textarea>
+        </div>
+
+        <button class="btn btn-orange" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Prepare my text
+        </button>
+        <p class="consent">By preparing a text, you agree Recon Air Systems may reply to your number about this request. Message and data rates may apply. Reply STOP to opt out.</p>
+
+        <div class="prepared" id="prepared" aria-live="polite">
+          <h4>Your text is ready</h4>
+          <p>Nothing has been sent yet. Open it in your text app and press send, or copy it and paste it anywhere.</p>
+          <textarea id="preparedText" readonly aria-label="Prepared text message"></textarea>
+          <div class="row">
+            <a class="btn btn-dark btn-sm" id="openSms" href="sms:+14804446535">Open text app</a>
+            <button class="btn btn-outline-dark btn-sm" type="button" id="copyMsg">Copy message</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">Questions</span>
+        <h2>Before you call</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>What areas do you serve?</summary>
+          <p>Recon Air Systems is based at 26220 S 201st St in Queen Creek, Arizona, and serves Queen Creek homeowners. Call or text 480-444-6535 to confirm service for your address.</p>
+        </details>
+        <details>
+          <summary>Do you handle both air conditioning and electrical work?</summary>
+          <p>Yes. Recon Air &amp; Electrical covers cooling, heating, and electrical diagnostics, so a fault that sits between the two trades still gets found and fixed by one company.</p>
+        </details>
+        <details>
+          <summary>My breaker keeps tripping when the AC runs. Should I keep resetting it?</summary>
+          <p>No. A breaker that trips repeatedly is reporting a fault, such as an overloaded circuit, a failing motor, or a compressor problem. Leave it off and have it tested. Repeated resets can damage equipment and wiring.</p>
+        </details>
+        <details>
+          <summary>How do I book?</summary>
+          <p>Call or text 480-444-6535, or use the booking form above. The form prepares a text with your name, number, and the problem described, ready to send from your own phone.</p>
+        </details>
+        <details>
+          <summary>What should I check before calling?</summary>
+          <p>Confirm the thermostat is set to cool and below room temperature, check that the air filter is not clogged, and look at the breaker panel for a tripped breaker. If the outdoor unit is iced over, turn the system off and mention it when you book.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final">
+    <div class="wrap">
+      <div style="flex:1;min-width:280px">
+        <h2>Hot house? Tripping breaker? Start with a diagnosis.</h2>
+        <p>Recon Air Systems, Queen Creek, Arizona. Rated 5.0 across 33 Google reviews.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-ink" href="tel:+14804446535">Call 480-444-6535</a>
+        <a class="btn btn-ink-ghost" href="#book">Book by text</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3>RECON AIR SYSTEMS</h3>
+        <p>Recon Air &amp; Electrical<br>26220 S 201st St<br>Queen Creek, AZ 85142</p>
+        <div class="foot-phone">
+          <a href="tel:+14804446535">480-444-6535</a>
+          <button class="copy-btn" type="button" data-copy="480-444-6535" aria-label="Copy phone number 480-444-6535">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <p style="margin-top:12px">Instagram: @reconairsystems</p>
+      </div>
+      <div>
+        <h3>SERVICES</h3>
+        <ul>
+          <li><a href="#services">AC repair &amp; diagnostics</a></li>
+          <li><a href="#services">Heating repair &amp; service</a></li>
+          <li><a href="#services">Electrical diagnostics</a></li>
+          <li><a href="#services">New system estimates</a></li>
+          <li><a href="#services">Maintenance &amp; tune-ups</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>COMPANY</h3>
+        <ul>
+          <li><a href="#reviews">Google reviews: 5.0 (33)</a></li>
+          <li><a href="#book">Book a diagnosis</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><button type="button" data-modal="privacyModal">Privacy Policy</button></li>
+          <li><button type="button" data-modal="termsModal">Terms &amp; Conditions</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> Recon Air Systems. Concept preview.</span>
+      <span>Arizona ROC license: <span class="ph">number pending</span></span>
+      <span>Serving Queen Creek, Arizona</span>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile dock -->
+<nav class="dock" id="dock" aria-label="Quick contact">
+  <a class="primary" href="tel:+14804446535" aria-label="Call Recon Air Systems at 480-444-6535">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+  </a>
+  <a href="sms:+14804446535?&amp;body=Hi%20Recon%20Air%2C%20I%20need%20help%20in%20Queen%20Creek." aria-label="Text Recon Air Systems">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </a>
+  <a href="#book" aria-label="Book a diagnosis">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+  </a>
+</nav>
+
+<!-- modals -->
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-box">
+    <h3 id="privacyTitle">Privacy Policy</h3>
+    <p>This concept website does not collect or store your information on a server. The booking form runs entirely in your browser and prepares a text message that you choose whether to send from your own phone.</p>
+    <p>If you call or text 480-444-6535, Recon Air Systems may use your name, phone number, and service details to respond to your request, schedule work, and keep service records. Reply STOP to any text to opt out of further messages.</p>
+    <p>Your information is not sold. It may be shared only where needed to complete requested work or where required by law. To ask about information held about you, call 480-444-6535.</p>
+    <button class="btn btn-orange modal-close" type="button" data-close>Close</button>
+  </div>
+</div>
+<div class="modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal-box">
+    <h3 id="termsTitle">Terms &amp; Conditions</h3>
+    <p>This is a concept preview website for Recon Air Systems (Recon Air &amp; Electrical), Queen Creek, Arizona. Details shown, including services described, should be confirmed directly with the company before work is scheduled.</p>
+    <p>Submitting the booking form does not schedule an appointment. It prepares a text message on your device. An appointment exists only once the company confirms it with you.</p>
+    <p>Diagnostic findings, repair options, and pricing are provided by the company after inspecting your system. No price or outcome is promised by this website. Arizona ROC license number to be added before launch.</p>
+    <button class="btn btn-orange modal-close" type="button" data-close>Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* concept bar */
+  var bar = document.getElementById("conceptBar");
+  document.getElementById("conceptClose").addEventListener("click", function(){ bar.remove(); });
+
+  /* copy number */
+  function copyText(text, btn){
+    function done(){
+      if(!btn) return;
+      var old = btn.getAttribute("aria-label");
+      btn.setAttribute("aria-label","Copied");
+      btn.style.color = "var(--ok)"; btn.style.borderColor = "var(--ok)";
+      setTimeout(function(){ btn.setAttribute("aria-label",old); btn.style.color=""; btn.style.borderColor=""; },1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      ta.remove(); done();
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){ copyText(btn.getAttribute("data-copy"), btn); });
+  });
+
+  /* service selection shared by console, cards, chips */
+  var selectedService = "AC repair & diagnostics";
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".svc-chip"));
+  function setService(name, detail){
+    selectedService = name;
+    chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-service")===name ? "true":"false"); });
+    if(detail){
+      var d = document.getElementById("fDetail");
+      if(!d.value.trim()) d.value = detail;
+    }
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){ setService(c.getAttribute("data-service")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-service]"), function(el){
+    if(el.classList.contains("svc-chip")) return;
+    el.addEventListener("click", function(){
+      setService(el.getAttribute("data-service"), el.getAttribute("data-detail") || "");
+      document.getElementById("book").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    });
+  });
+
+  /* diagnostic console */
+  var SYMPTOMS = {
+    cooling:{ title:"Scan: AC not cooling", service:"AC repair & diagnostics",
+      detail:"AC is running but not cooling the house.",
+      checks:["Airflow and filter restriction","Coil condition, inside and out","Refrigerant circuit pressures","Capacitor, contactor, and compressor draw"],
+      note:"If the outdoor unit is iced over, switch the system off and mention it when you book." },
+    nostart:{ title:"Scan: system won't start", service:"AC repair & diagnostics",
+      detail:"System will not start at all.",
+      checks:["Power at the disconnect and breaker","Thermostat signal and control board","Capacitor and starting components","Safety switches and float switch"],
+      note:"Check the breaker panel once. If it trips again, leave it off and book a diagnosis." },
+    airflow:{ title:"Scan: weak airflow", service:"AC repair & diagnostics",
+      detail:"Airflow from the vents feels weak.",
+      checks:["Filter and return-air restriction","Blower motor performance","Duct leakage or crushed runs","Coil icing restricting the airstream"],
+      note:"Weak airflow makes the whole system work harder. It is worth catching early." },
+    breaker:{ title:"Scan: breaker keeps tripping", service:"Electrical diagnostics",
+      detail:"Breaker keeps tripping when the system runs.",
+      checks:["Circuit load and breaker condition","Compressor and motor current draw","Loose or heat-damaged connections","Ground faults and short circuits"],
+      note:"Do not keep resetting a tripping breaker. Leave it off until it has been tested." },
+    noise:{ title:"Scan: strange noise", service:"AC repair & diagnostics",
+      detail:"System is making a strange noise.",
+      checks:["Fan motor bearings and blade balance","Loose panels, mounts, and hardware","Compressor operation and mounting","Debris in the outdoor unit"],
+      note:"Grinding, screeching, or banging means switch it off and book. Running it can turn a small fault into a big one." },
+    thermostat:{ title:"Scan: thermostat blank", service:"Electrical diagnostics",
+      detail:"Thermostat screen is blank.",
+      checks:["Low-voltage power to the thermostat","Transformer and control board output","Tripped float switch cutting power","Wiring faults between units"],
+      note:"A blank thermostat is often a power or safety-switch issue, not a dead thermostat." }
+  };
+  var symBtns = Array.prototype.slice.call(document.querySelectorAll(".sym"));
+  var statusEl = document.getElementById("scanStatus");
+  var fillEl = document.getElementById("scanFill");
+  var titleEl = document.getElementById("readoutTitle");
+  var listEl = document.getElementById("readoutList");
+  var noteEl = document.getElementById("readoutNote");
+  var scanTimer = null;
+
+  symBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-sym");
+      var data = SYMPTOMS[key];
+      symBtns.forEach(function(b){ b.setAttribute("aria-pressed", b===btn ? "true":"false"); });
+      setService(data.service, data.detail);
+      titleEl.textContent = data.title;
+      noteEl.textContent = "";
+      listEl.innerHTML = "";
+      data.checks.forEach(function(c){
+        var li = document.createElement("li"); li.textContent = c; listEl.appendChild(li);
+      });
+      var items = Array.prototype.slice.call(listEl.children);
+      if(scanTimer) clearInterval(scanTimer);
+      if(reduced){
+        fillEl.style.width = "100%";
+        items.forEach(function(li){ li.classList.add("on"); });
+        statusEl.textContent = "Ready to book";
+        noteEl.textContent = data.note;
+        return;
+      }
+      statusEl.textContent = "Scanning…";
+      fillEl.style.width = "0%";
+      var i = 0;
+      requestAnimationFrame(function(){ fillEl.style.width = "100%"; });
+      scanTimer = setInterval(function(){
+        if(i < items.length){ items[i].classList.add("on"); i++; }
+        else{
+          clearInterval(scanTimer);
+          statusEl.textContent = "Ready to book";
+          noteEl.textContent = data.note;
+        }
+      }, 260);
+    });
+  });
+
+  /* booking form */
+  var form = document.getElementById("bookForm");
+  var fName = document.getElementById("fName");
+  var fPhone = document.getElementById("fPhone");
+  var fZip = document.getElementById("fZip");
+  var fDetail = document.getElementById("fDetail");
+  function setErr(input, errId, bad){
+    document.getElementById(errId).classList.toggle("show", bad);
+    input.setAttribute("aria-invalid", bad ? "true" : "false");
+    return !bad;
+  }
+  [fName,fPhone,fZip].forEach(function(inp){
+    inp.addEventListener("input", function(){
+      inp.setAttribute("aria-invalid","false");
+      var err = inp.parentElement.querySelector(".err");
+      if(err) err.classList.remove("show");
+    });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = fName.value.trim();
+    var digits = fPhone.value.replace(/\D/g,"");
+    if(digits.length === 11 && digits.charAt(0) === "1") digits = digits.slice(1);
+    var zip = fZip.value.trim();
+    var ok = true;
+    ok = setErr(fName,"errName", name.length < 2) && ok;
+    ok = setErr(fPhone,"errPhone", digits.length !== 10) && ok;
+    ok = setErr(fZip,"errZip", zip !== "" && !/^\d{5}$/.test(zip)) && ok;
+    if(!ok){
+      var firstBad = form.querySelector('[aria-invalid="true"]');
+      if(firstBad) firstBad.focus();
+      return;
+    }
+    var pretty = digits.slice(0,3)+"-"+digits.slice(3,6)+"-"+digits.slice(6);
+    var lines = [
+      "Hi Recon Air, this is " + name + ".",
+      "I need: " + selectedService + " in Queen Creek" + (zip ? " ("+zip+")" : "") + ".",
+      fDetail.value.trim() ? "What is happening: " + fDetail.value.trim() : "",
+      "My number: " + pretty,
+      "Please let me know the next step. Thanks!"
+    ].filter(Boolean);
+    var msg = lines.join("\n");
+    var box = document.getElementById("prepared");
+    document.getElementById("preparedText").value = msg;
+    document.getElementById("openSms").href = "sms:+14804446535?&body=" + encodeURIComponent(msg);
+    box.classList.add("show");
+    box.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest"});
+  });
+  document.getElementById("copyMsg").addEventListener("click", function(){
+    copyText(document.getElementById("preparedText").value, null);
+    this.textContent = "Copied";
+    var btn = this;
+    setTimeout(function(){ btn.textContent = "Copy message"; }, 1600);
+  });
+
+  /* modals */
+  var lastFocus = null;
+  function openModal(id){
+    lastFocus = document.activeElement;
+    var m = document.getElementById(id);
+    m.classList.add("open");
+    document.getElementById("dock").classList.remove("show");
+    var close = m.querySelector("[data-close]");
+    if(close) close.focus();
+  }
+  function closeModals(){
+    Array.prototype.forEach.call(document.querySelectorAll(".modal.open"), function(m){ m.classList.remove("open"); });
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-modal]"), function(btn){
+    btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-modal")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".modal"), function(m){
+    m.addEventListener("click", function(e){ if(e.target === m) closeModals(); });
+    m.querySelector("[data-close]").addEventListener("click", closeModals);
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModals(); });
+
+  /* dock: show after hero, hide while typing */
+  var dock = document.getElementById("dock");
+  var typing = false;
+  function updateDock(){
+    var past = window.scrollY > 560;
+    var modalOpen = document.querySelector(".modal.open");
+    dock.classList.toggle("show", past && !typing && !modalOpen);
+  }
+  window.addEventListener("scroll", updateDock, {passive:true});
+  form.addEventListener("focusin", function(){ typing = true; updateDock(); });
+  form.addEventListener("focusout", function(){ typing = false; setTimeout(updateDock, 60); });
+  updateDock();
+
+  /* reveal */
+  if("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>

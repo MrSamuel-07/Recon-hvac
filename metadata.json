@@ -1,0 +1,6 @@
+{
+  "name": "Recon Air Systems — Queen Creek, AZ",
+  "description": "Recon Air Systems / Recon Air & Electrical — air conditioning, heating and electrical diagnostics in Queen Creek, Arizona. Call or text 480-444-6535.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
